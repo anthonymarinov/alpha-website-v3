@@ -9,3 +9,8 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "weekly"
+    # Next.js and the locked typescript-eslint tooling require the TS 5 API.
+    # Revisit major upgrades together with those consumers (see PR #162).
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
